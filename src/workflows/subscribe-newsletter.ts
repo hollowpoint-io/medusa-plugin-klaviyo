@@ -10,7 +10,7 @@ import type KlaviyoModuleService from "../modules/klaviyo/service"
 
 export type SubscribeNewsletterInput = {
   email: string
-  source: "homepage" | "product-unavailable"
+  source: string
 }
 
 const subscribeNewsletterStep = createStep(

@@ -23,8 +23,17 @@ export const POST = async (
     })
   }
 
+  if (!klaviyo.isAllowedSource(body.source)) {
+    return res.status(400).json({
+      message: "Unsupported newsletter source.",
+    })
+  }
+
   const allowed = klaviyo.consumeRateLimit(
-    `klaviyo:${clientKeyFromHeaders(req.headers as Record<string, unknown>)}`
+    `klaviyo:${clientKeyFromHeaders(
+      req.headers as Record<string, unknown>,
+      klaviyo.trustedProxyHops
+    )}`
   )
   if (!allowed) {
     return res.status(429).json({

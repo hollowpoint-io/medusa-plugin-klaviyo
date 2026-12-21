@@ -18,7 +18,13 @@ export type KlaviyoModuleOptions = {
   product_path?: string
   checkout_path?: string
   order_path?: string
-  rate_limit?: { max: number; window_ms: number }
+  allowed_sources?: string[]
+  rate_limit?: {
+    max: number
+    window_ms: number
+    max_entries?: number
+    trusted_proxy_hops?: number
+  }
 }
 
 export type KlaviyoUrlConfig = {
@@ -60,7 +66,11 @@ class KlaviyoModuleService {
     this.logger_ = logger
     this.options_ = options
     this.limiter_ = options.rate_limit
-      ? createMemoryRateLimiter(options.rate_limit.max, options.rate_limit.window_ms)
+      ? createMemoryRateLimiter(
+          options.rate_limit.max,
+          options.rate_limit.window_ms,
+          { maxEntries: options.rate_limit.max_entries }
+        )
       : null
   }
 
@@ -101,6 +111,17 @@ class KlaviyoModuleService {
   consumeRateLimit(key: string): boolean {
     if (!this.limiter_) return true
     return this.limiter_.consume(key)
+  }
+
+  get trustedProxyHops(): number {
+    return this.options_.rate_limit?.trusted_proxy_hops ?? 1
+  }
+
+  isAllowedSource(source: string): boolean {
+    const allowed = this.options_.allowed_sources?.length
+      ? this.options_.allowed_sources
+      : ["homepage", "product-unavailable"]
+    return allowed.includes(source)
   }
 
   async trackEvent(input: KlaviyoEventInput): Promise<void> {

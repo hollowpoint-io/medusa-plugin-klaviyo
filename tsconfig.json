@@ -32,6 +32,9 @@
     ".medusa/admin",
     "src/admin",
     ".cache",
+    "**/__tests__/**",
+    "**/*.spec.ts",
+    "**/*.spec.tsx",
     "eslint.config.*"
   ]
 }

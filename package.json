@@ -1,6 +1,6 @@
 {
-  "name": "@hollowpoint-io/medusa-plugin-klaviyo",
-  "version": "0.1.0",
+  "name": "@hollowpoint/medusa-plugin-klaviyo",
+  "version": "0.2.0",
   "description": "Klaviyo events, consent sync, and newsletter subscribe for Medusa v2.",
   "author": "Billy Mahmood <https://hollowpoint.io>",
   "license": "MIT",
@@ -12,8 +12,14 @@
   "bugs": {
     "url": "https://github.com/hollowpoint-io/medusa-plugin-klaviyo/issues"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
-    ".medusa/server"
+    ".medusa/server",
+    "!.medusa/server/**/__tests__",
+    "!.medusa/server/**/*.spec.*",
+    "!.medusa/server/**/*.test.*"
   ],
   "exports": {
     "./package.json": "./package.json",
@@ -43,6 +49,7 @@
     "dev": "medusa plugin:develop",
     "lint": "medusa lint",
     "test": "NODE_OPTIONS=--experimental-vm-modules jest --runInBand",
+    "leak-scan": "bash scripts/leak-scan.sh",
     "prepublishOnly": "medusa plugin:build"
   },
   "devDependencies": {
@@ -73,15 +80,8 @@
     "yalc": "^1.0.0-pre.53"
   },
   "peerDependencies": {
-    "@medusajs/admin-sdk": ">=2.17.0 <3",
-    "@medusajs/cli": ">=2.17.0 <3",
     "@medusajs/framework": ">=2.17.0 <3",
-    "@medusajs/icons": ">=2.17.0 <3",
-    "@medusajs/js-sdk": ">=2.17.0 <3",
-    "@medusajs/medusa": ">=2.17.0 <3",
-    "@medusajs/test-utils": ">=2.17.0 <3",
-    "@medusajs/ui": ">=4.0.0",
-    "@tanstack/react-query": ">=5.0.0"
+    "@medusajs/medusa": ">=2.17.0 <3"
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
