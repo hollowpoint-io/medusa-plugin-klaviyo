@@ -1,2 +1,4 @@
 # Documented JSON example in the public README, not a person
 README.md:a@b.com
+# Public Hollow Point agency enquiries address, not personal PII
+README.md:hi@hollowpoint.io
